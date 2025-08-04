@@ -1,0 +1,36 @@
+* {
+    margin: 20px;  
+  }
+  
+  .div-container {
+    padding: 10px;
+    margin: -10px;
+    border-radius: 8px;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 8px;
+  }
+  
+  input {
+    width: 50%;
+    padding: 8px;
+    border: 1px solid #3b3939;
+    border-radius: 4px;
+  }
+
+  a{
+    color: white;
+  }
+
+  a:hover{
+    text-decoration: none;
+  }
+
+  form{
+    box-shadow: 
+        // 0 8px 32px rgba(0, 0, 0, 0.3),
+        0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+

@@ -1,1 +1,446 @@
 /* You can add global styles to this file, and also import other style files */
+
+
+/* ─────────────────────────────────────────────
+   Cool Button SCSS - Greyish Theme
+   ---------------------------------------------
+   • Gradient background that animates on hover
+   • Subtle 3-D lift + shadow
+   • "Shine" sweep using ::before
+   • Ripple pulse when clicked via :active
+────────────────────────────────────────────── */
+@use 'sass:color';
+
+$btn-height: 3rem;
+$btn-padding-x: 2.25rem;
+$btn-radius: .65rem;
+
+// ✅ Greyish color scheme
+$grad-start: #6b7280;    // cool gray-500
+$grad-end:   #4b5563;    // cool gray-600
+
+$shadow-rest: 0 4px 8px rgba(0,0,0,.14);
+$shadow-hover: 0 8px 18px rgba(0,0,0,.20);
+
+.btn-cool {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: $btn-height;
+  padding: 0 $btn-padding-x;
+  border: none;
+  border-radius: $btn-radius;
+  font: 600 1rem/1.1 'Inter', sans-serif;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  background: linear-gradient(135deg, $grad-start 0%, $grad-end 100%);
+  box-shadow: $shadow-rest;
+  transition: transform .25s cubic-bezier(.25,.8,.25,1),
+              box-shadow .25s cubic-bezier(.25,.8,.25,1);
+
+  /* Hover lift + gradient shift */
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $shadow-hover;
+    background: linear-gradient(135deg, 
+      color.adjust($grad-start, $lightness: 8%) 0%, 
+      color.adjust($grad-end, $lightness: 8%) 100%);
+  }
+
+  /* Pressed ripple shrink */
+  &:active {
+    transform: translateY(0);
+    box-shadow: $shadow-rest;
+    background: linear-gradient(135deg, 
+      color.adjust($grad-start, $lightness: -5%) 0%, 
+      color.adjust($grad-end, $lightness: -5%) 100%);
+  }
+
+  /* "Shine" sweep */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      120deg,
+      transparent 0%,
+      rgba(255,255,255,.25) 50%,
+      transparent 100%
+    );
+    transform: translateX(-100%);
+    transition: transform .75s ease;
+    pointer-events: none;
+  }
+  &:hover::before {
+    transform: translateX(100%);
+  }
+
+  /* Click-pulse (uses current text color) */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: 0;
+    transform: scale(.8);
+    transition: opacity .6s, transform .6s;
+    pointer-events: none;
+  }
+  &:active::after {
+    opacity: .15;
+    transform: scale(1);
+    transition: none;
+  }
+
+  /* Disabled state */
+  &.disabled,
+  &:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+    box-shadow: none;
+    transform: none;
+    background: #9ca3af; // neutral gray for disabled state
+  }
+}
+
+/* Optional color variants ────────────────── */
+.btn-cool--dark {
+  $dark-start: #374151;  // gray-700
+  $dark-end:   #1f2937;  // gray-800
+  
+  background: linear-gradient(135deg, $dark-start 0%, $dark-end 100%);
+  
+  &:hover {
+    background: linear-gradient(135deg, 
+      color.adjust($dark-start, $lightness: 8%) 0%, 
+      color.adjust($dark-end, $lightness: 8%) 100%);
+  }
+}
+
+.btn-cool--light {
+  $light-start: #d1d5db;  // gray-300
+  $light-end:   #9ca3af;  // gray-400
+  
+  background: linear-gradient(135deg, $light-start 0%, $light-end 100%);
+  color: #374151;  // darker text for light button
+  
+  &:hover {
+    background: linear-gradient(135deg, 
+      color.adjust($light-start, $lightness: -5%) 0%, 
+      color.adjust($light-end, $lightness: -5%) 100%);
+  }
+}
+
+.btn-cool--slate {
+  $slate-start: #64748b;  // slate-500
+  $slate-end:   #475569;  // slate-600
+  
+  background: linear-gradient(135deg, $slate-start 0%, $slate-end 100%);
+  
+  &:hover {
+    background: linear-gradient(135deg, 
+      color.adjust($slate-start, $lightness: 8%) 0%, 
+      color.adjust($slate-end, $lightness: 8%) 100%);
+  }
+}
+
+/* Optional size modifiers ──────────────── */
+.btn-cool--sm  { height: 2.25rem; font-size: .875rem; }
+.btn-cool--lg  { height: 3.5rem;  font-size: 1.125rem; padding: 0 3rem; }
+
+
+.vivid-mesh {
+    background: 
+      radial-gradient(at 40% 20%, #1a1a1a 0px, transparent 50%),
+      radial-gradient(at 80% 0%, #2d2d2d 0px, transparent 50%),
+      radial-gradient(at 0% 50%, #404040 0px, transparent 50%),
+      radial-gradient(at 80% 50%, #1a1a1a 0px, transparent 50%),
+      radial-gradient(at 0% 100%, #333333 0px, transparent 50%),
+      radial-gradient(at 80% 100%, #555555 0px, transparent 50%),
+      radial-gradient(at 0% 0%, #000000 0px, transparent 50%);
+  }
+
+  .animated-vivid {
+    background: linear-gradient(270deg, #000000, #1a1a1a, #333333, #1a1a1a);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+  }
+  
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  .textured-vivid {
+    background: 
+      // Noise texture (using data URI or external image)
+      url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.9"/></filter></defs><rect width="100%" height="100%" filter="url(%23noiseFilter)" opacity="0.05"/></svg>'),
+      // Base gradient
+      linear-gradient(135deg, #000000 0%, #2d2d2d 50%, #1a1a1a 100%);
+    
+    background-blend-mode: multiply;
+  }
+  
+
+/* ─────────────────────────────────────────────
+   Text Colors for Vivid Mesh Background
+   --------------------------------------------- */
+
+// Text color variables
+$text-primary: #e5e7eb;           // Light grey - main text
+$text-secondary: #9ca3af;         // Medium grey - secondary text  
+$text-muted: #6b7280;             // Darker grey - muted text
+$text-accent: #f3f4f6;            // Almost white - emphasis
+$text-floating: rgba(255, 255, 255, 0.85);  // Transparent white - floating labels
+
+// Label-specific colors
+$label-primary: $text-primary;
+$label-secondary: $text-secondary;
+$label-required: #fca5a5;         // Light red for required asterisks
+$label-success: #86efac;          // Light green for success states
+$label-error: #fca5a5;            // Light red for errors
+
+/* ═══════════════════════════════════════════════
+   Label Styling for Mesh Background
+   ═══════════════════════════════════════════════ */
+
+.mesh-background {
+  // Your vivid mesh background
+  background: 
+    radial-gradient(at 40% 20%, #1a1a1a 0px, transparent 50%),
+    radial-gradient(at 80% 0%, #2d2d2d 0px, transparent 50%),
+    radial-gradient(at 0% 50%, #404040 0px, transparent 50%),
+    radial-gradient(at 80% 50%, #1a1a1a 0px, transparent 50%),
+    radial-gradient(at 0% 100%, #333333 0px, transparent 50%),
+    radial-gradient(at 80% 100%, #555555 0px, transparent 50%),
+    radial-gradient(at 0% 0%, #000000 0px, transparent 50%);
+
+  // Base text styling for this background
+  color: $text-primary;
+  
+  // Labels
+  .field-label,
+  label {
+    color: $label-primary;
+    font-weight: 500;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+    display: block;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    letter-spacing: 0.025em;
+    
+    // Required asterisk
+    .required-mark {
+      color: $label-required;
+      margin-left: 0.25rem;
+      font-weight: 600;
+    }
+    
+    // Optional text
+    .optional-text {
+      color: $text-muted;
+      font-weight: 400;
+      font-size: 0.8rem;
+      margin-left: 0.5rem;
+    }
+  }
+
+  // Floating labels
+  .floating-label {
+    color: $text-floating;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    &.active {
+      color: $text-accent;
+      background: rgba(0, 0, 0, 0.8);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  // Section headings
+  h1, h2, h3, h4, h5, h6 {
+    color: $text-accent;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+    
+    &.section-title {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+  }
+
+  // Form helper text
+  .field-help,
+  .help-text {
+    color: $text-secondary;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  }
+
+  // Validation messages
+  .field-error,
+  .error-message {
+    color: $label-error;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    
+    &::before {
+      content: '⚠';
+      margin-right: 0.5rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  .field-success,
+  .success-message {
+    color: $label-success;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    
+    &::before {
+      content: '✓';
+      margin-right: 0.5rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  // Input styling to match text
+  .field-input,
+  input,
+  select,
+  textarea {
+    color: $text-primary;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    
+    &::placeholder {
+      color: $text-muted;
+    }
+    
+    &:focus {
+      color: $text-accent;
+      background: rgba(0, 0, 0, 0.6);
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  // Links
+  a {
+    color: #93c5fd;  // Light blue for links
+    text-decoration: none;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+    
+    &:hover {
+      color: #dbeafe;
+      text-decoration: underline;
+    }
+  }
+
+  // Buttons
+  .btn {
+    color: $text-accent;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    
+    &.btn-secondary {
+      color: $text-secondary;
+      border-color: rgba(255, 255, 255, 0.2);
+      
+      &:hover {
+        color: $text-primary;
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   Enhanced Label Variants
+   ═══════════════════════════════════════════════ */
+
+// Glowing label effect
+.label-glow {
+  color: $text-accent;
+  text-shadow: 
+    0 0 5px rgba(255, 255, 255, 0.3),
+    0 1px 2px rgba(0, 0, 0, 0.8);
+  
+  &:hover {
+    text-shadow: 
+      0 0 8px rgba(255, 255, 255, 0.5),
+      0 1px 2px rgba(0, 0, 0, 0.8);
+  }
+}
+
+// Underlined label
+.label-underlined {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 0.25rem;
+  display: inline-block;
+}
+
+// Badge-style label
+.label-badge {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+}
+
+// Animated label
+.label-animated {
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-1px);
+    color: $text-accent;
+    text-shadow: 
+      0 0 10px rgba(255, 255, 255, 0.4),
+      0 2px 4px rgba(0, 0, 0, 0.8);
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   Responsive Text Sizing
+   ═══════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .mesh-background {
+    .field-label,
+    label {
+      font-size: 0.8rem;
+    }
+    
+    .field-help,
+    .help-text {
+      font-size: 0.75rem;
+    }
+    
+    h1, h2, h3 {
+      font-size: 1.25rem;
+    }
+  }
+}
