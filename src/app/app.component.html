@@ -1,9 +1,20 @@
 <div class="app-container">
   <header>
-    <h1>Student Management System</h1>
     <nav>
-      <a routerLink="/students" routerLinkActive="active" class="btn-cool">Students List</a>
-      <a routerLink="/students/create" routerLinkActive="active" class="btn-cool">Add Student</a>
+      <p-button 
+        label="Students List" 
+        icon="pi pi-list" 
+        styleClass="p-button-text"
+        [routerLink]="['/students']"
+        routerLinkActive="p-button-primary">
+      </p-button>
+      <p-button 
+        label="Add Student" 
+        icon="pi pi-plus" 
+        styleClass="p-button-text"
+        [routerLink]="['/students/create']"
+        routerLinkActive="p-button-primary">
+      </p-button>
     </nav>
   </header>
   
@@ -12,48 +23,3 @@
   </main>
 </div>
 
-<style>
-  .app-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-  }
-
-  header {
-    background: #f5f5f5;
-    padding: 20px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-  }
-
-  h1 {
-    margin: 0 0 15px 0;
-    color: #333;
-  }
-
-  nav {
-    display: flex;
-    gap: 15px;
-  }
-
-  nav a {
-    padding: 8px 16px;
-    text-decoration: none;
-    background: #007bff;
-    color: white;
-    border-radius: 4px;
-    transition: background-color 0.3s;
-  }
-
-  nav a:hover {
-    background: #0056b3;
-  }
-
-  nav a.active {
-    background: #28a745;
-  }
-
-  main {
-    min-height: 400px;
-  }
-</style>

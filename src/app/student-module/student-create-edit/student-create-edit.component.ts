@@ -1,11 +1,25 @@
 import { Component, signal, inject, OnInit } from '@angular/core';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { Student } from '../student-module.component';
 import { StudentService } from '../student.service';
 
+// PrimeNG imports
+import { InputTextModule } from 'primeng/inputtext';
+import { ButtonModule } from 'primeng/button';
+import { CardModule } from 'primeng/card';
+import { FloatLabelModule } from 'primeng/floatlabel';
+
 @Component({
   selector: 'app-student-create-edit',
-  imports: [RouterLink],
+  imports: [
+    RouterLink, 
+    FormsModule,
+    InputTextModule, 
+    ButtonModule, 
+    CardModule, 
+    FloatLabelModule
+  ],
   templateUrl: './student-create-edit.component.html',
   styleUrls: ['./student-create-edit.component.scss']
 })

@@ -1,28 +1,78 @@
 <div class="student-list-container">
-  <div class="header">
-    <h2>Students List</h2>
-    <a routerLink="/students/create" class="btn-cool">Add New Student</a>
+  <div class="list-header">
+    <div class="header-content">
+      <h1>Student Management</h1>
+      <p>Manage your students efficiently</p>
+    </div>
+    <button 
+      class="btn btn-primary add-btn"
+      [routerLink]="['/students/create']">
+      <i class="pi pi-plus"></i>
+      Add New Student
+    </button>
   </div>
   
   <div class="students-content">
     <ng-container *ngIf="students().length === 0">
-      <div class="no-students">
-        <p>No students found.</p>
-        <a routerLink="/students/create" class="btn-cool">Add your first student</a>
+      <div class="empty-state">
+        <div class="empty-icon">
+          <i class="pi pi-users"></i>
+        </div>
+        <h3>No Students Yet</h3>
+        <p>Start building your student database by adding your first student.</p>
+        <button 
+          class="btn btn-primary"
+          [routerLink]="['/students/create']">
+          <i class="pi pi-plus"></i>
+          Add Your First Student
+        </button>
       </div>
     </ng-container>
+    
     <ng-container *ngIf="students().length > 0">
+      <div class="students-stats">
+        <div class="stat-card">
+          <div class="stat-number">{{ students().length }}</div>
+          <div class="stat-label">Total Students</div>
+        </div>
+      </div>
+      
       <div class="students-grid">
-        <div class="student-card" *ngFor="let student of students(); trackBy: trackStudentById">
-          <div class="student-info">
-            <h3>{{ student.name }}</h3>
-            <p><strong>Email:</strong> {{ student.email }}</p>
-            <p><strong>Date of Birth:</strong> {{ student.dateOfBirth | date:'mediumDate' }}</p>
-            <p><strong>University:</strong> {{ student.universityName }}</p>
-            <p><strong>Department:</strong> {{ student.department }}</p>
+        <div 
+          *ngFor="let student of students(); trackBy: trackStudentById" 
+          class="student-card">
+          <div class="card-header">
+            <div class="student-avatar">
+              {{ student.name.charAt(0).toUpperCase() }}
+            </div>
+            <div class="student-basic">
+              <h3>{{ student.name }}</h3>
+              <span class="student-email">{{ student.email }}</span>
+            </div>
           </div>
-          <div class="student-actions">
-            <a [routerLink]="['/students/edit', student.id]" class="btn-cool">Edit</a>
+          
+          <div class="student-details">
+            <div class="detail-item">
+              <i class="pi pi-calendar"></i>
+              <span>{{ student.dateOfBirth | date:'mediumDate' }}</span>
+            </div>
+            <div class="detail-item">
+              <i class="pi pi-building"></i>
+              <span>{{ student.universityName }}</span>
+            </div>
+            <div class="detail-item">
+              <i class="pi pi-bookmark"></i>
+              <span>{{ student.department }}</span>
+            </div>
+          </div>
+          
+          <div class="card-actions">
+            <button 
+              class="btn btn-secondary btn-sm"
+              [routerLink]="['/students/edit', student.id]">
+              <i class="pi pi-pencil"></i>
+              Edit
+            </button>
           </div>
         </div>
       </div>

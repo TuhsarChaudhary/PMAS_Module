@@ -1,82 +1,94 @@
 <div class="form-container">
-  <h2>{{ isEditMode ? 'Edit Student' : 'Add New Student' }}</h2>
+  <div class="form-header">
+    <h1>{{ isEditMode ? 'Edit Student' : 'Add New Student' }}</h1>
+    <p>{{ isEditMode ? 'Update student information below' : 'Fill in the details to add a new student' }}</p>
+  </div>
 
-  <form (submit)="onSubmit()" class="mesh-background">
-    <div class="div-container">
-      <label for="name" class="field-label">Name:</label>
-      <input class="field-input"
-        type="text"
-        [value]="formFields().name"
-        (input)="onNameChange($event)"
-        placeholder="Student Name"
-        required >
-    </div>
+  <div class="form-card">
+    <form (ngSubmit)="onSubmit()" #studentForm="ngForm">
+      
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="name">Full Name *</label>
+          <input 
+            type="text"
+            id="name" 
+            name="name"
+            [value]="formFields().name"
+            (input)=onNameChange($event)
+            required 
+            placeholder="Enter full name"
+            class="form-input" />
+        </div>
 
-    <!-- <div>
-      {{ formFields().name }}
-    </div> -->
+        <div class="form-field">
+          <label for="email">Email Address *</label>
+          <input 
+            type="email"
+            id="email" 
+            name="email"
+            [value]="formFields().email"
+            (input)="onEmailChange($event)"
+            required 
+            placeholder="Enter email address"
+            class="form-input" />
+        </div>
 
-    <div class="div-container">
-      <label for="email" class="field-label">Email:</label>
-      <input class="field-input"
-        type="email"
-        [value]="formFields().email"
-        (input)="onEmailChange($event)"
-        placeholder="Student Email"
-        required>
-    </div>
-<!-- 
-    <div>
-      {{ formFields().email }}
-    </div> -->
+        <div class="form-field">
+          <label for="dateOfBirth">Date of Birth *</label>
+          <input 
+            type="date"
+            id="dateOfBirth" 
+            name="dateOfBirth"
+            [value]="formFields().dateOfBirth"
+            (input)="onDateOfBirthChange($event)"
+            required 
+            class="form-input" />
+        </div>
 
-    <div class="div-container">
-      <label for="dateOfBirth" class="field-label">Date of Birth:</label>
-      <input class="field-input"
-        type="date"
-        [value]="formFields().dateOfBirth"
-        (input)="onDateOfBirthChange($event)"
-        placeholder="Student Date of Birth"
-        required >
-    </div>
+        <div class="form-field">
+          <label for="universityName">University Name *</label>
+          <input 
+            type="text"
+            id="universityName" 
+            name="universityName"
+            [value]="formFields().universityName"
+            (input)="onUniversityNameChange($event)"
+            required 
+            placeholder="Enter university name"
+            class="form-input" />
+        </div>
 
-    <!-- <div>
-      {{ formFields().dateOfBirth }}
-    </div> -->
+        <div class="form-field full-width">
+          <label for="department">Department *</label>
+          <input 
+            type="text"
+            id="department" 
+            name="department"
+            [value]="formFields().department"
+            (input)="onDepartmentChange($event)"
+            required 
+            placeholder="Enter department"
+            class="form-input" />
+        </div>
+      </div>
 
-    <div class="div-container">
-      <label for="universityName" class="field-label">University Name:</label>
-      <input class="field-input"
-        type="text"
-        [value]="formFields().universityName"
-        (input)="onUniversityNameChange($event)"
-        placeholder="Student University Name"
-        required >
-    </div>
-
-    <!-- <div>
-      {{ formFields().universityName }}
-    </div> -->
-
-    <div class="div-container">
-      <label for="department" class="field-label">Department:</label>
-      <input class="field-input"
-        type="text"
-        [value]="formFields().department"
-        (input)="onDepartmentChange($event)"
-        placeholder="Student Department"
-        required >
-    </div>
-<!-- 
-    <div>
-      {{ formFields().department }}
-    </div> -->
-
-    <div class="form-actions">
-      <button type="submit" class="btn-cool">
-        {{ isEditMode ? 'Update Student' : 'Add Student' }}
-      </button>
-      <a routerLink="/students" class="btn-cool">Cancel</a>
-    </div>
-  </form>
+      <div class="form-actions">
+        <button 
+          type="button" 
+          class="btn btn-secondary"
+          [routerLink]="['/students']">
+          <i class="pi pi-times"></i>
+          Cancel
+        </button>
+        <button 
+          type="submit" 
+          class="btn btn-primary"
+          [disabled]="!studentForm.valid">
+          <i class="pi pi-check"></i>
+          {{ isEditMode ? 'Update Student' : 'Add Student' }}
+        </button>
+      </div>
+    </form>
+  </div>
 </div>

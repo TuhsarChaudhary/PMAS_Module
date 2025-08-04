@@ -4,9 +4,13 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { Student } from '../student-module.component';
 import { StudentService } from '../student.service';
 
+// PrimeNG imports
+import { ButtonModule } from 'primeng/button';
+import { CardModule } from 'primeng/card';
+
 @Component({
   selector: 'app-student-list',
-  imports: [RouterLink, CommonModule, DatePipe],
+  imports: [RouterLink, CommonModule, DatePipe, ButtonModule, CardModule],
   templateUrl: './student-list.component.html',
   styleUrls: ['./student-list.component.scss']
 })

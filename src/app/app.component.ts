@@ -1,9 +1,19 @@
 import { Component } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { ButtonModule } from 'primeng/button';
+
+export interface Student {
+  id?: number;
+  name: string;
+  email: string;
+  dateOfBirth: string | Date;
+  universityName: string;
+  department: string;
+}
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ButtonModule],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
