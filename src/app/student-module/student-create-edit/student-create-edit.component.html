@@ -92,3 +92,12 @@
     </form>
   </div>
 </div>
+
+<p-calendar 
+  [(ngModel)]="date" 
+  (onSelect)="onDateChange($event)"
+  [showIcon]="true"
+  placeholder="Select a date"
+  dateFormat="dd/mm/yy">
+</p-calendar>
+<p>{{ date | date:'dd/MM/yyyy' }}</p>

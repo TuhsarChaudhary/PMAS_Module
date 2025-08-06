@@ -3,22 +3,25 @@ import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Student } from '../student-module.component';
 import { StudentService } from '../student.service';
-
+import { CommonModule } from '@angular/common';
 // PrimeNG imports
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { FloatLabelModule } from 'primeng/floatlabel';
+import { CalendarModule } from 'primeng/calendar';
 
 @Component({
   selector: 'app-student-create-edit',
   imports: [
     RouterLink, 
     FormsModule,
+    CommonModule,
     InputTextModule, 
     ButtonModule, 
     CardModule, 
-    FloatLabelModule
+    FloatLabelModule,
+    CalendarModule
   ],
   templateUrl: './student-create-edit.component.html',
   styleUrls: ['./student-create-edit.component.scss']
@@ -31,6 +34,12 @@ export class StudentCreateEditComponent implements OnInit {
   private studentService = inject(StudentService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
+
+  date: Date | null = null;
+
+  onDateChange(selectedDate: Date): void {
+    this.date = selectedDate; // Direct Date object
+  }
 
   formFields = signal({
     name: '',
